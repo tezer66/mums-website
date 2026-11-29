@@ -82,3 +82,6 @@
 
 /* side-by-side layout (computers, iPad landscape): sit the headline block a little lower */
 @media (min-width: 900px) { #hp-decks .deck-slide .hp-row-copy { position: relative; top: 110px; left: clamp(32px, 4vw, 64px); } }
+
+/* green card (12) on wide screens: shift her left so she isn't hidden behind the deck */
+@media (min-width: 900px) and (orientation: landscape) { #hp-decks .band-art div.art-c12 { background-size: 135% auto; background-position: 99% 18%; } }

@@ -9,6 +9,10 @@
     var band = document.getElementById('hp-decks'), art = document.createElement('div'); art.className = 'band-art';
     ARTS.forEach(function (src, i) { var d = document.createElement('div'); d.style.backgroundImage = 'url(' + src + ')'; if (i === 0) d.className = 'on'; art.appendChild(d); });
     band.prepend(art);
+    // the first slide's background is one of three Boundaries cards, picked at random each time the page opens
+    var pick = Math.floor(Math.random() * 3);
+    art.firstChild.style.backgroundImage = 'url(images/cards/card-' + ['01', '12', '40'][pick] + '.webp)';
+    if (pick === 1) art.firstChild.classList.add('art-c12');
     var slides = band.querySelectorAll('.deck-slide');
     function sync() { var k = 0; slides.forEach(function (s, i) { if (s.getAttribute('aria-hidden') !== 'true') k = i; }); art.querySelectorAll('div').forEach(function (d, i) { d.classList.toggle('on', i === k); }); }
     slides.forEach(function (s) { new MutationObserver(sync).observe(s, { attributes: true, attributeFilter: ['aria-hidden'] }); });
