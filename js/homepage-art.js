@@ -10,15 +10,11 @@
     ARTS.forEach(function (src, i) { var d = document.createElement('div'); d.style.backgroundImage = 'url(' + src + ')'; if (i === 0) d.className = 'on'; art.appendChild(d); });
     band.prepend(art);
     // preview (?preview=video): the first slide's artwork plays one random card clip once, then holds on the card
-    // the deck stays hidden while the clip plays, then fades in as the picture settles into the background
-    if (/[?&]preview=video\b/.test(location.search)) heroVideo(art.firstChild);
+    if (/[?&]preview=video\b/.test(location.search) && !matchMedia('(max-width: 760px)').matches) heroVideo(art.firstChild);
     function heroVideo(d) {
       var n = ['01', '12', '40'][Math.floor(Math.random() * 3)], still = 'media/hero/card-' + n + '.webp';
-      band.classList.add('hv', 'hv-card-' + n);
-      function done() { band.classList.remove('hv-intro'); }
-      function hold() { d.style.backgroundImage = 'url(' + still + ')'; done(); }
+      function hold() { d.style.backgroundImage = 'url(' + still + ')'; }
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return hold();
-      band.classList.add('hv-intro'); setTimeout(done, 7000);
       d.style.backgroundImage = 'none';
       var v = document.createElement('video'); v.className = 'hero-vid';
       v.muted = true; v.defaultMuted = true; v.playsInline = true; v.preload = 'auto';
