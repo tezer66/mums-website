@@ -110,3 +110,5 @@
   .hp-about-text .prose { max-width: none; }
   .hp-about-text .prose p { text-wrap: balance; }
 }
+/* sign-off on one line, with a clear gap under the letter */
+.hp-about-text .hp-top-sign { margin-top: 1.8rem; }
