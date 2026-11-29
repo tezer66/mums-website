@@ -1761,3 +1761,24 @@ body.is-member .hero-cta { display: none; }
 /* the join form trial button matches the gold "Start 7 days free" buttons */
 #joinGo { background: linear-gradient(135deg, #f3d98f, #d6b062) !important; color: #2c1240 !important; border-color: transparent !important; font-weight: 700; box-shadow: 0 8px 22px rgba(214,176,98,.35); }
 #joinGo:hover { filter: brightness(1.05); }
+
+/* ---------- Interface polish (make-interfaces-feel-better guide) ---------- */
+/* crisper text on Macs and iPhones */
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+/* no single word left alone on the last line of paragraphs and short text */
+p, li, figcaption, blockquote, summary, .jp-text, .lede { text-wrap: pretty; }
+/* buttons give a gentle press when tapped */
+.btn { transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease, scale .15s ease-out; }
+.hp-btn { transition: background-color .2s, color .2s, transform .2s, scale .15s ease-out; }
+.hp-round, .copy-btn, .lb-close, .deck-tab, .mode-tab, .dayaff-card, .dayaff-thumb, .share-card { transition-property: background-color, color, border-color, box-shadow, transform, scale; transition-duration: .2s, .2s, .2s, .2s, .25s, .15s; transition-timing-function: ease-out; }
+.btn:active, .hp-btn:active, .hp-round:active, .copy-btn:active, .lb-close:active, .deck-tab:active, .mode-tab:active, .dayaff-thumb:active, .share-card:active { scale: .96; }
+@media (prefers-reduced-motion: reduce) { .btn:active, .hp-btn:active, .hp-round:active, .copy-btn:active, .lb-close:active, .deck-tab:active, .mode-tab:active, .dayaff-thumb:active, .share-card:active { scale: none; } }
+/* bigger tap areas for small controls on phones (44px) */
+.jf-unlink, .copy-btn { position: relative; }
+.jf-unlink::after, .copy-btn::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: 44px; transform: translate(-50%, -50%); }
+@media (pointer: coarse) { .deck-tab, .hp-btn-sm { min-height: 44px; } }
+/* a faint light edge so card pictures sit cleanly on the dark backgrounds */
+.try-face, .dayaff-card, .dayaff-thumb img, .gx-pic, .reading-card, .hp-frame { outline: 1px solid oklch(1 0 0 / .1); outline-offset: -1px; }
+/* questions: soft layered shadow instead of a flat border */
+.faq details { border-color: transparent; box-shadow: 0 0 0 1px oklch(0 0 0 / .06), 0 1px 2px -1px oklch(0 0 0 / .06), 0 2px 4px 0 oklch(0 0 0 / .04); transition: box-shadow .15s ease-out; }
+.faq details:hover { box-shadow: 0 0 0 1px oklch(0 0 0 / .08), 0 1px 2px -1px oklch(0 0 0 / .08), 0 2px 4px 0 oklch(0 0 0 / .06); }
