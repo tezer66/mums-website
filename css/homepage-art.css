@@ -81,4 +81,4 @@
 #hp-decks .band-art div { filter: brightness(.8) saturate(1.05); }
 
 /* side-by-side layout (computers, iPad landscape): sit the headline block a little lower */
-@media (min-width: 900px) { #hp-decks .deck-slide .hp-row-copy { position: relative; top: 110px; } }
+@media (min-width: 900px) { #hp-decks .deck-slide .hp-row-copy { position: relative; top: 110px; left: clamp(32px, 4vw, 64px); } }
