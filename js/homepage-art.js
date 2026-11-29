@@ -52,6 +52,7 @@
     GX.forEach(function (g, i) {
       var it = document.createElement('div'); it.className = 'gx-item' + (i === 0 ? ' on' : '');
       it.innerHTML = '<div class="gx-pic"><img src="' + g[0] + '" alt="" loading="lazy"></div><p class="gx-cap"></p>';
+      it.querySelector('img').alt = g[1] + ' card artwork by Gillian Harper';
       var sp = it.querySelector('.gx-cap'); sp.textContent = g[1]; var sm = document.createElement('small'); sm.textContent = g[2]; sp.appendChild(sm);
       function on() { row.querySelectorAll('.gx-item').forEach(function (x) { x.classList.toggle('on', x === it); }); }
       it.addEventListener('mouseenter', on); it.addEventListener('click', on);

@@ -1040,12 +1040,18 @@
   function initJournal() {
     resetJForm();
     renderJournal();
+    $('#jfConsentRow').hidden = store.get('hh:journal-consent:' + user.email) === '1';
     if (jWired) return;
     jWired = true;
     $('#journalForm').addEventListener('submit', function (ev) {
       ev.preventDefault();
       var text = $('#jfText').value.trim();
       if (!text) { $('#jfError').textContent = 'Write a few words before saving.'; return; }
+      var ck = 'hh:journal-consent:' + user.email;
+      if (store.get(ck) !== '1') {
+        if (!$('#jfConsent').checked) { $('#jfConsentRow').hidden = false; $('#jfError').textContent = 'Please tick the box above to save your first entry.'; return; }
+        store.set(ck, '1'); $('#jfConsentRow').hidden = true;
+      }
       var list = jEntries(), now = new Date().toISOString(), prompt = $('#jfPrompt').textContent;
       if (jEditing) {
         list.forEach(function (x) { if (x.id === jEditing) { x.text = text; x.prompt = prompt; x.card = jCard; x.edited = now; } });

@@ -1782,3 +1782,5 @@ p, li, figcaption, blockquote, summary, .jp-text, .lede { text-wrap: pretty; }
 /* questions: soft layered shadow instead of a flat border */
 .faq details { border-color: transparent; box-shadow: 0 0 0 1px oklch(0 0 0 / .06), 0 1px 2px -1px oklch(0 0 0 / .06), 0 2px 4px 0 oklch(0 0 0 / .04); transition: box-shadow .15s ease-out; }
 .faq details:hover { box-shadow: 0 0 0 1px oklch(0 0 0 / .08), 0 1px 2px -1px oklch(0 0 0 / .08), 0 2px 4px 0 oklch(0 0 0 / .06); }
+.jf-consent { margin: .4rem 0 .2rem; font-size: .9rem; }
+.jf-consent[hidden] { display: none !important; }
