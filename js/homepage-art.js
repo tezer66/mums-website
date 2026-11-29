@@ -5,7 +5,7 @@
   var GX = [['images/cards/card-01.webp', 'Boundaries', '44 cards'], ['images/cancer-care/card-15.webp', 'Cancer Care', '44 messages'],
     ['images/earth-magick/card-05.webp', 'Momma’s Earth Magick', '44 rituals'], ['images/reiki-cho-ku-rei.webp', 'Distant Reiki', 'Book a session with Gill'],
     ['images/affirmations/aff-02.webp', 'Affirmations', 'A new one every morning']];
-  var GILL = /[?&]preview=gill\b/.test(location.search);
+  var GILL = true; // photos of Gill
   if (GILL) GX[3] = ['images/gill/gill-lotus.webp', 'Distant Reiki', 'Book a session with Gill', 'Gillian Harper meditating among the trees'];
   function gillPhotos() {
     var about = document.querySelector('.hp-about-text');
