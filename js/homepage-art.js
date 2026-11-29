@@ -5,7 +5,20 @@
   var GX = [['images/cards/card-01.webp', 'Boundaries', '44 cards'], ['images/cancer-care/card-15.webp', 'Cancer Care', '44 messages'],
     ['images/earth-magick/card-05.webp', 'Momma’s Earth Magick', '44 rituals'], ['images/reiki-cho-ku-rei.webp', 'Distant Reiki', 'Book a session with Gill'],
     ['images/affirmations/aff-02.webp', 'Affirmations', 'A new one every morning']];
+  var GILL = /[?&]preview=gill\b/.test(location.search);
+  if (GILL) GX[3] = ['images/gill/gill-lotus.webp', 'Distant Reiki', 'Book a session with Gill', 'Gillian Harper meditating among the trees'];
+  function gillPhotos() {
+    var about = document.querySelector('.hp-about-text');
+    if (about) { var f = document.createElement('figure'); f.className = 'gill-face';
+      f.innerHTML = '<img src="images/gill/gill-smile.webp" width="480" height="600" alt="Gillian Harper, smiling">'; about.prepend(f); }
+    var story = document.getElementById('aboutStory'), grid = story && story.closest('.hp-cta-grid');
+    if (grid) { var h = grid.querySelector('.hp-h2'), col = document.createElement('div'); col.className = 'gill-col';
+      h.before(col); col.appendChild(h);
+      var p = document.createElement('figure'); p.className = 'gill-tall';
+      p.innerHTML = '<img src="images/gill/gill-prayer.webp" width="640" height="1048" loading="lazy" alt="Gillian Harper meditating under a tree in Koh Samui">'; col.appendChild(p); }
+  }
   function run() {
+    if (GILL) gillPhotos();
     var band = document.getElementById('hp-decks'), art = document.createElement('div'); art.className = 'band-art';
     ARTS.forEach(function (src, i) { var d = document.createElement('div'); d.style.backgroundImage = 'url(' + src + ')'; if (i === 0) d.className = 'on'; art.appendChild(d); });
     band.prepend(art);
@@ -56,7 +69,7 @@
     GX.forEach(function (g, i) {
       var it = document.createElement('div'); it.className = 'gx-item' + (i === 0 ? ' on' : '');
       it.innerHTML = '<div class="gx-pic"><img src="' + g[0] + '" alt="" loading="lazy"></div><p class="gx-cap"></p>';
-      it.querySelector('img').alt = g[1] + ' card artwork by Gillian Harper';
+      it.querySelector('img').alt = g[3] || g[1] + ' card artwork by Gillian Harper';
       var sp = it.querySelector('.gx-cap'); sp.textContent = g[1]; var sm = document.createElement('small'); sm.textContent = g[2]; sp.appendChild(sm);
       function on() { row.querySelectorAll('.gx-item').forEach(function (x) { x.classList.toggle('on', x === it); }); }
       it.addEventListener('mouseenter', on); it.addEventListener('click', on);
