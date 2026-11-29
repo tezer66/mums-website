@@ -21,15 +21,20 @@
   function run() {
     if (GILL) gillPhotos();
     var band = document.getElementById('hp-decks'), art = document.createElement('div'); art.className = 'band-art';
-    // the first slide's background is one of three Boundaries cards, picked at random each time the page opens
-    var pick = Math.floor(Math.random() * 3);
-    ARTS[0] = 'images/cards/card-' + ['01', '12', '40'][pick] + '.webp';
+    // the first slide's background is one of five Boundaries cards, picked at random each time the page opens
+    var POOL = ['01', '12', '28', '40', '41'], pick = Math.floor(Math.random() * POOL.length);
+    ARTS[0] = 'images/cards/card-' + POOL[pick] + '.webp';
+    // Cancer Care and Earth Magick slides also pick one of their cards at random
+    function any(a) { return a[Math.floor(Math.random() * a.length)]; }
+    ARTS[1] = 'images/cancer-care/card-' + any(['01', '14']) + '.webp';
+    ARTS[2] = 'images/earth-magick/card-' + any(['04', '05']) + '.webp';
     // computers and iPads get the sharpened, double-size pictures (phones don't show them at all)
     var big = innerWidth > 760 && innerWidth * (devicePixelRatio || 1) > 1400;
     function hero(src) { return big ? src.replace(/^images\/([^/]+)\/(card-\d+)\.webp$/, 'images/hero/$1-$2.webp') : src; }
     ARTS.forEach(function (src, i) { var d = document.createElement('div'); if (i === 0) { d.className = 'on'; d.style.backgroundImage = 'url(' + hero(src) + ')'; } art.appendChild(d); });
     band.prepend(art);
-    if (pick === 1) art.firstChild.classList.add('art-c12');
+    if (POOL[pick] === '12') art.firstChild.classList.add('art-c12');
+    if (/card-04/.test(ARTS[2])) art.children[2].classList.add('art-em04');
     // the other two slides' pictures load once the page has finished loading
     function rest() { art.querySelectorAll('div').forEach(function (d, i) { if (i > 0 && ARTS[i]) d.style.backgroundImage = 'url(' + hero(ARTS[i]) + ')'; }); }
     if (document.readyState === 'complete') setTimeout(rest, 800); else addEventListener('load', function () { setTimeout(rest, 800); });
