@@ -3,7 +3,7 @@
 (function () {
   var ARTS = ['images/cards/card-12.webp', 'images/cancer-care/card-01.webp', 'images/earth-magick/card-05.webp'];
   var GX = [['images/cards/card-01.webp', 'Boundaries', '44 cards'], ['images/cancer-care/card-15.webp', 'Cancer Care', '44 messages'],
-    ['images/earth-magick/card-05.webp', 'Momma’s Earth Magick', '44 rituals'], ['images/cards/card-31.webp', 'Distant Reiki', 'Book a session with Gill'],
+    ['images/earth-magick/card-05.webp', 'Momma’s Earth Magick', '44 rituals'], ['images/reiki-cho-ku-rei.webp', 'Distant Reiki', 'Book a session with Gill'],
     ['images/affirmations/aff-02.webp', 'Affirmations', 'A new one every morning']];
   function run() {
     var band = document.getElementById('hp-decks'), art = document.createElement('div'); art.className = 'band-art';

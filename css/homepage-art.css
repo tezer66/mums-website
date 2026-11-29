@@ -70,3 +70,16 @@
 
 /* phones: no card artwork behind the top band (the deck and sky only) */
 @media (max-width: 760px) { #hp-decks .band-art { display: none; } }
+
+/* iPads and other touch tablets: a soft shade behind the headline so it reads clearly over the artwork */
+@media (min-width: 761px) and (hover: none) {
+  #hp-decks .deck-slide .hp-row-copy { isolation: isolate; }
+  #hp-decks .deck-slide .hp-row-copy::before { content: ""; position: absolute; z-index: -1; inset: -14% -16% -18% -16%; pointer-events: none;
+    background: radial-gradient(ellipse at 45% 50%, rgba(24,8,36,.62) 0%, rgba(24,8,36,.4) 45%, transparent 72%); filter: blur(8px); }
+}
+/* iPad portrait: headline sits below the deck, so fade the artwork before it and deepen the shade */
+@media (min-width: 761px) and (hover: none) and (orientation: portrait) {
+  #hp-decks .band-art div { background-position: 50% 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 38%, transparent 58%); mask-image: linear-gradient(to bottom, #000 0%, #000 38%, transparent 58%); }
+  #hp-decks .deck-slide .hp-row-copy::before { background: radial-gradient(ellipse at 50% 50%, rgba(24,8,36,.72) 0%, rgba(24,8,36,.5) 50%, transparent 75%); }
+}
