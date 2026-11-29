@@ -21,12 +21,18 @@
   function run() {
     if (GILL) gillPhotos();
     var band = document.getElementById('hp-decks'), art = document.createElement('div'); art.className = 'band-art';
-    ARTS.forEach(function (src, i) { var d = document.createElement('div'); d.style.backgroundImage = 'url(' + src + ')'; if (i === 0) d.className = 'on'; art.appendChild(d); });
-    band.prepend(art);
     // the first slide's background is one of three Boundaries cards, picked at random each time the page opens
     var pick = Math.floor(Math.random() * 3);
-    art.firstChild.style.backgroundImage = 'url(images/cards/card-' + ['01', '12', '40'][pick] + '.webp)';
+    ARTS[0] = 'images/cards/card-' + ['01', '12', '40'][pick] + '.webp';
+    // computers and iPads get the sharpened, double-size pictures (phones don't show them at all)
+    var big = innerWidth > 760 && innerWidth * (devicePixelRatio || 1) > 1400;
+    function hero(src) { return big ? src.replace(/^images\/([^/]+)\/(card-\d+)\.webp$/, 'images/hero/$1-$2.webp') : src; }
+    ARTS.forEach(function (src, i) { var d = document.createElement('div'); if (i === 0) { d.className = 'on'; d.style.backgroundImage = 'url(' + hero(src) + ')'; } art.appendChild(d); });
+    band.prepend(art);
     if (pick === 1) art.firstChild.classList.add('art-c12');
+    // the other two slides' pictures load once the page has finished loading
+    function rest() { art.querySelectorAll('div').forEach(function (d, i) { if (i > 0 && ARTS[i]) d.style.backgroundImage = 'url(' + hero(ARTS[i]) + ')'; }); }
+    if (document.readyState === 'complete') setTimeout(rest, 800); else addEventListener('load', function () { setTimeout(rest, 800); });
     var slides = band.querySelectorAll('.deck-slide');
     function sync() { var k = 0; slides.forEach(function (s, i) { if (s.getAttribute('aria-hidden') !== 'true') k = i; }); art.querySelectorAll('div').forEach(function (d, i) { d.classList.toggle('on', i === k); }); }
     slides.forEach(function (s) { new MutationObserver(sync).observe(s, { attributes: true, attributeFilter: ['aria-hidden'] }); });
