@@ -12,10 +12,11 @@
     if (about) { var f = document.createElement('figure'); f.className = 'gill-face';
       f.innerHTML = '<img src="images/gill/gill-smile.webp?v=4" width="480" height="480" alt="Gillian Harper, smiling">'; about.prepend(f); }
     var story = document.getElementById('aboutStory'), grid = story && story.closest('.hp-cta-grid');
-    if (grid) { var h = grid.querySelector('.hp-h2'), col = document.createElement('div'); col.className = 'gill-col';
-      h.before(col); col.appendChild(h);
+    // heading across the top, then photo and story side by side with their tops level
+    if (grid) { grid.classList.add('gill-grid');
       var p = document.createElement('figure'); p.className = 'gill-tall';
-      p.innerHTML = '<img src="images/gill/gill-prayer.webp" width="640" height="1048" loading="lazy" alt="Gillian Harper meditating under a tree in Koh Samui">'; col.appendChild(p); }
+      p.innerHTML = '<img src="images/gill/gill-prayer.webp" width="640" height="1048" loading="lazy" alt="Gillian Harper meditating under a tree in Koh Samui">';
+      grid.querySelector('.hp-h2').after(p); }
   }
   function run() {
     if (GILL) gillPhotos();

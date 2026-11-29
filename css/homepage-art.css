@@ -95,3 +95,5 @@
 .gill-tall img { object-position: 50% 70%; }
 @media (max-width: 760px) { .gill-tall { width: 100%; max-width: 420px; aspect-ratio: 4 / 5; } }
 .gill-face img { object-position: 50% 50%; }
+.hp-cta-grid.gill-grid .hp-h2 { grid-column: 1 / -1; max-width: none; margin-bottom: -.4rem; }
+@media (min-width: 700px) { .hp-cta-grid.gill-grid { grid-template-columns: minmax(240px, 340px) 1fr; } .gill-grid .gill-tall { width: 100%; } }
