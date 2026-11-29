@@ -128,3 +128,8 @@ html:not(.is-app) { scroll-padding-top: 120px; }
 @media (max-width: 760px) { html:not(.is-app) .site-header { top: 8px; margin: 8px auto; border-radius: 18px; } html:not(.is-app) .site-header .header-row { padding-block: 10px; } }
 /* Earth Magick card 4: centre on the kite picture, not the card's big title */
 #hp-decks .band-art div.art-em04 { background-position: 50% 50%; }
+
+/* Guided by experience on the dark starry band; About Gill on a deep rose-plum so the two read as separate sections */
+.gx-band .gx { padding-bottom: 2.5rem; }
+.hp-cta:has(.gill-grid) { background: radial-gradient(90% 70% at 50% 0%, #5a2647 0%, #3c1a33 55%, #2a1226 100%); border-top: 1px solid rgba(240,170,200,.22); }
+.hp-cta:has(.gill-grid) .hp-h2 { color: #f6dbe7; }

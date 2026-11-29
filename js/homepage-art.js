@@ -88,7 +88,9 @@
       row.appendChild(it);
     });
     // sits straight after the prices, above About Gill
-    cta.querySelector('.wrap').before(sec);
+    // its own dark starry band, so About Gill underneath can have a different colour
+    var gband = document.createElement('div'); gband.className = 'hp-band hp-deep gx-band';
+    gband.appendChild(sec); cta.before(gband);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
