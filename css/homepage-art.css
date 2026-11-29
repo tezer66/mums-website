@@ -104,3 +104,9 @@
 /* welcome letter photo: the whole photo, tall with rounded corners */
 .gill-face { width: clamp(170px, 18vw, 220px); aspect-ratio: 480 / 1069; border-radius: 22px; }
 .gill-face img { object-position: 50% 0; }
+/* welcome letter: wider lines so it fills the space (about 3 lines on computers) */
+@media (min-width: 700px) {
+  .hp-about-text { max-width: min(1080px, 100%); }
+  .hp-about-text .prose { max-width: none; }
+  .hp-about-text .prose p { text-wrap: balance; }
+}
