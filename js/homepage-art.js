@@ -76,9 +76,8 @@
       it.addEventListener('mouseenter', on); it.addEventListener('click', on);
       row.appendChild(it);
     });
-    // sits straight after the prices, at the top of the dark video band
-    var vid = document.querySelector('.hp-video-band .wrap');
-    (vid || cta.querySelector('.wrap')).before(sec);
+    // sits straight after the prices, above About Gill
+    cta.querySelector('.wrap').before(sec);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
