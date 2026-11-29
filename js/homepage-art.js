@@ -9,23 +9,6 @@
     var band = document.getElementById('hp-decks'), art = document.createElement('div'); art.className = 'band-art';
     ARTS.forEach(function (src, i) { var d = document.createElement('div'); d.style.backgroundImage = 'url(' + src + ')'; if (i === 0) d.className = 'on'; art.appendChild(d); });
     band.prepend(art);
-    // preview (?preview=video): the first slide's artwork plays one random card clip once, then holds on the card
-    if (/[?&]preview=video\b/.test(location.search) && !matchMedia('(max-width: 760px)').matches) heroVideo(art.firstChild);
-    function heroVideo(d) {
-      var n = ['01', '12', '40'][Math.floor(Math.random() * 3)], still = 'media/hero/card-' + n + '.webp';
-      function hold() { d.style.backgroundImage = 'url(' + still + ')'; }
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return hold();
-      d.style.backgroundImage = 'none';
-      var v = document.createElement('video'); v.className = 'hero-vid';
-      v.muted = true; v.defaultMuted = true; v.playsInline = true; v.preload = 'auto';
-      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
-      v.src = 'media/hero/card-' + n + '.mp4'; d.appendChild(v);
-      function fail() { v.remove(); hold(); }
-      v.addEventListener('error', fail);
-      v.addEventListener('playing', function () { v.classList.add('on'); });
-      v.addEventListener('ended', function () { hold(); });
-      var p = v.play(); if (p && p.catch) p.catch(fail);
-    }
     var slides = band.querySelectorAll('.deck-slide');
     function sync() { var k = 0; slides.forEach(function (s, i) { if (s.getAttribute('aria-hidden') !== 'true') k = i; }); art.querySelectorAll('div').forEach(function (d, i) { d.classList.toggle('on', i === k); }); }
     slides.forEach(function (s) { new MutationObserver(sync).observe(s, { attributes: true, attributeFilter: ['aria-hidden'] }); });
