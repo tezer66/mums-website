@@ -10,7 +10,7 @@
   function gillPhotos() {
     var about = document.querySelector('.hp-about-text');
     if (about) { var f = document.createElement('figure'); f.className = 'gill-face';
-      f.innerHTML = '<img src="images/gill/gill-smile.webp?v=4" width="480" height="480" alt="Gillian Harper, smiling">'; about.prepend(f); }
+      f.innerHTML = '<img src="images/gill/gill-long.webp" width="480" height="1069" alt="Gillian Harper, smiling">'; about.prepend(f); }
     var story = document.getElementById('aboutStory'), grid = story && story.closest('.hp-cta-grid');
     // heading across the top, then photo and story side by side with their tops level
     if (grid) { grid.classList.add('gill-grid');

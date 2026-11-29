@@ -101,3 +101,6 @@
 .hp-cta-grid.gill-grid { justify-content: center; justify-items: center; }
 .hp-cta-grid.gill-grid .hp-h2 { text-align: center; }
 @media (min-width: 700px) { .hp-cta-grid.gill-grid { grid-template-columns: minmax(240px, 340px) minmax(0, 520px); justify-items: stretch; } .gill-grid .hp-h2 { justify-self: center; } }
+/* welcome letter photo: the whole photo, tall with rounded corners */
+.gill-face { width: clamp(170px, 18vw, 220px); aspect-ratio: 480 / 1069; border-radius: 22px; }
+.gill-face img { object-position: 50% 0; }
