@@ -79,3 +79,6 @@
 
 /* the top artwork is slightly darkened so the headline stands out (no shade box) */
 #hp-decks .band-art div { filter: brightness(.8) saturate(1.05); }
+
+/* side-by-side layout (computers, iPad landscape): sit the headline block a little lower */
+@media (min-width: 900px) { #hp-decks .deck-slide .hp-row-copy { top: 56px; } }
