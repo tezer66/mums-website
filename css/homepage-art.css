@@ -133,3 +133,10 @@ html:not(.is-app) { scroll-padding-top: 120px; }
 .gx-band .gx { padding-bottom: 2.5rem; }
 .hp-cta:has(.gill-grid) { background: radial-gradient(90% 70% at 50% 0%, #5a2647 0%, #3c1a33 55%, #2a1226 100%); border-top: 1px solid rgba(240,170,200,.22); }
 .hp-cta:has(.gill-grid) .hp-h2 { color: #f6dbe7; }
+/* Guided by experience: name, count and a short description under every card */
+.gx-cap .gx-desc { display: block; margin-top: .5rem; font-weight: 400; font-size: .9rem; line-height: 1.45; color: rgba(255,255,255,.78); text-wrap: pretty; }
+@media (min-width: 761px) {
+  .gx-cap { opacity: .7; transform: none; min-height: 0; font-size: 1rem; }
+  .gx-item.on .gx-cap { opacity: 1; font-size: 1.1rem; }
+  .gx-cap .gx-desc { font-size: .84rem; }
+}

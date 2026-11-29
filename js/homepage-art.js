@@ -5,6 +5,12 @@
   var GX = [['images/cards/card-01.webp', 'Boundaries', '44 cards'], ['images/cancer-care/card-15.webp', 'Cancer Care', '44 messages'],
     ['images/earth-magick/card-05.webp', 'Momma’s Earth Magick', '44 rituals'], ['images/reiki-cho-ku-rei.webp', 'Distant Reiki', 'Book a session with Gill'],
     ['images/affirmations/aff-02.webp', 'Affirmations', 'A new one every morning']];
+  // short description under each card in Guided by experience
+  var DESC = { 'Boundaries': 'Speak your truth, protect your energy and come home to yourself.',
+    'Cancer Care': 'Gentle words to send someone you love who is going through cancer.',
+    'Momma’s Earth Magick': 'Earth rituals and affirmations to release, trust and begin again.',
+    'Distant Reiki': 'Healing energy sent to you wherever you are in the world.',
+    'Affirmations': 'A fresh card each morning to carry with you through the day.' };
   var GILL = true; // photos of Gill
   if (GILL) GX[3] = ['images/gill/gill-lotus.webp', 'Distant Reiki', 'Book a session with Gill', 'Gillian Harper meditating among the trees'];
   function gillPhotos() {
@@ -83,6 +89,7 @@
       it.innerHTML = '<div class="gx-pic"><img src="' + g[0] + '" alt="" loading="lazy"></div><p class="gx-cap"></p>';
       it.querySelector('img').alt = g[3] || g[1] + ' card artwork by Gillian Harper';
       var sp = it.querySelector('.gx-cap'); sp.textContent = g[1]; var sm = document.createElement('small'); sm.textContent = g[2]; sp.appendChild(sm);
+      var ds = document.createElement('span'); ds.className = 'gx-desc'; ds.textContent = DESC[g[1]] || ''; sp.appendChild(ds);
       function on() { row.querySelectorAll('.gx-item').forEach(function (x) { x.classList.toggle('on', x === it); }); }
       it.addEventListener('mouseenter', on); it.addEventListener('click', on);
       row.appendChild(it);
