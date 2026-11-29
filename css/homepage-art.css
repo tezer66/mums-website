@@ -87,3 +87,25 @@
 #hp-decks .band-art .hero-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; opacity: 0; transition: opacity .6s ease; }
 #hp-decks .band-art .hero-vid.on { opacity: 1; }
 @media (min-width: 761px) and (hover: none) and (orientation: portrait) { #hp-decks .band-art .hero-vid { object-position: 50% 0; } }
+
+/* preview (?preview=video): full picture first, then the deck fades in and the picture settles back */
+#hp-decks.hv .band-art div:first-child { transition: opacity 1.4s ease, filter 1.4s ease, -webkit-mask-position 1.6s ease, mask-position 1.6s ease; }
+#hp-decks.hv-intro .band-art div.on:first-child { opacity: 1; filter: none; }
+#hp-decks.hv .deck-slide:first-child .hp-row-art { transition: opacity .9s ease .15s, transform .9s cubic-bezier(.2,0,0,1) .15s; }
+#hp-decks.hv-intro .deck-slide:first-child .hp-row-art { opacity: 0; transform: translateY(18px) scale(.97); }
+/* green card (12): on wide screens move her left so she isn't behind the deck */
+@media (min-width: 900px) and (orientation: landscape) { #hp-decks.hv-card-12 .band-art .hero-vid, #hp-decks.hv-card-12 .band-art div:first-child { transform-origin: 50% 0; } #hp-decks.hv-card-12 .band-art .hero-vid { transform: translateX(-17%) scale(1.35); } #hp-decks.hv-card-12 .band-art div:first-child:not(:has(video)) { background-size: 135% auto; background-position: 0 22%; } }
+/* phones: the picture fills the band while it plays, then fades away below the deck */
+@media (max-width: 760px) {
+  #hp-decks.hv .band-art { display: block; }
+  #hp-decks.hv .band-art div:not(:first-child) { display: none; }
+  #hp-decks.hv .band-art div:first-child { --art-o: .55; background-size: cover; background-position: 50% 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 80%); mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 80%);
+    -webkit-mask-size: 100% 250%; mask-size: 100% 250%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 0 95%; mask-position: 0 95%; }
+  #hp-decks.hv-intro .band-art div:first-child { -webkit-mask-position: 0 0; mask-position: 0 0; }
+  #hp-decks.hv .band-art .hero-vid { object-position: 50% 0; }
+}
+@media (max-width: 760px) {
+  #hp-decks.hv .deck-slide:first-child .hp-row-copy { transition: opacity .9s ease .35s, transform .9s cubic-bezier(.2,0,0,1) .35s; }
+  #hp-decks.hv-intro .deck-slide:first-child .hp-row-copy { opacity: 0; transform: translateY(14px); }
+}
