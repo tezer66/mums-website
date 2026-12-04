@@ -82,7 +82,7 @@
     var cta = story.closest('.hp-band');
     var sec = document.createElement('div'); sec.className = 'wrap gx';
     sec.innerHTML = '<h2 class="hp-h2" style="text-align:center;margin:0">Guided by experience,<br><em style="color:#e9c97e">created with love</em></h2>' +
-      '<p style="text-align:center;max-width:620px;margin:.8rem auto 0;opacity:.85">15 years in wellness in Dubai &amp; Koh Samui: yoga, reiki, sound healing, retreats and full moon ceremonies. Every card began as a lesson Gill lived herself.</p><div class="gx-row"></div>';
+      '<p style="text-align:center;max-width:620px;margin:.8rem auto 0;opacity:.85">15 years in wellness in Dubai &amp; Koh Samui: yoga, reiki, sound healing, retreats and full moon ceremonies. Every card began as a lesson I had to learn myself.</p><div class="gx-row"></div>';
     var row = sec.querySelector('.gx-row');
     GX.forEach(function (g, i) {
       var it = document.createElement('div'); it.className = 'gx-item' + (i === 0 ? ' on' : '');
