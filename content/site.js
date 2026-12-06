@@ -22,6 +22,7 @@ window.HH_SITE = {
     }
   },
   "newsletterPdf": "",
+  "memberBonus": "content/planner/HarperHolistic-Planner-2027-34e61fb02963.pdf",
   "analytics": { "provider": "", "domain": "harperholistic.xyz" },
   "trialDays": 7,
   "affirmationsLive": true,

@@ -586,6 +586,7 @@
     if (DECK.hasGuidebook) renderBookletSection();
     applyTrial();
     renderAffirmation();
+    renderBonus();
     initJournal();
     renderDeckGrid();
     showToday(false);
@@ -1460,6 +1461,14 @@
     return list[(dayIndex(date) + h) % list.length];
   }
   var shownAffirmation = null;
+  /* Members' January gift: the 2027 planner. Shown to signed-in members on their Boundaries page. */
+  function renderBonus() {
+    var sec = $('#bonusSection'); if (!sec) return;
+    var on = !!(SITE.memberBonus && user && DECK === BOUNDARIES);
+    sec.hidden = !on;
+    if (on) $('#bonusLink').href = SITE.memberBonus;
+  }
+
   function renderAffirmation() {
     var sec = $('#affirmSection');
     var on = !!(SITE.affirmationsLive && user && DECK === BOUNDARIES);

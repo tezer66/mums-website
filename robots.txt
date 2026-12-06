@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /content/newsletter/
+Disallow: /content/planner/
 Disallow: /affirmations-preview.html
 Disallow: /design-preview.html
 

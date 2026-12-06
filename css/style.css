@@ -1784,3 +1784,11 @@ p, li, figcaption, blockquote, summary, .jp-text, .lede { text-wrap: pretty; }
 .faq details:hover { box-shadow: 0 0 0 1px oklch(0 0 0 / .08), 0 1px 2px -1px oklch(0 0 0 / .08), 0 2px 4px 0 oklch(0 0 0 / .06); }
 .jf-consent { margin: .4rem 0 .2rem; font-size: .9rem; }
 .jf-consent[hidden] { display: none !important; }
+
+/* members' January gift: the 2027 planner */
+.bonus { display: flex; gap: 1.4rem; align-items: center; max-width: 34rem; margin: 0 auto 2.4rem; padding: 1.2rem 1.4rem; border-radius: 22px; background: rgba(255,255,255,.06); box-shadow: 0 0 0 1px rgba(217,181,106,.35); text-align: left; }
+.bonus img { width: 104px; height: auto; border-radius: 8px; box-shadow: 0 10px 24px rgba(0,0,0,.45), 0 0 0 1px rgba(217,181,106,.5); flex: none; }
+.bonus h2 { font-family: var(--hp-serif, serif); font-weight: 500; font-size: 1.45rem; line-height: 1.15; margin: .2rem 0 .4rem; color: var(--hp-text-on-dark, #fff); }
+.bonus p { margin: 0 0 .8rem; font-size: .95rem; color: var(--hp-muted-dark, #d9c8e6); text-wrap: pretty; }
+.bonus .hp-eyebrow { margin: 0; }
+@media (max-width: 520px) { .bonus { flex-direction: column; text-align: center; } }
