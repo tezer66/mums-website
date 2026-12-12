@@ -4,5 +4,6 @@ Disallow: /content/newsletter/
 Disallow: /content/planner/
 Disallow: /affirmations-preview.html
 Disallow: /design-preview.html
+Disallow: /notebook-preview.html
 
 Sitemap: https://www.harperholistic.xyz/sitemap.xml
